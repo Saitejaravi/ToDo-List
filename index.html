@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive To‑Do List App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>To‑Do List App</h1>
+        <p class="lead">Add, edit, complete and persist tasks — responsive and localStorage powered.</p>
+      </div>
+      <div class="muted">Local save — no server required</div>
+    </header>
+
+    <section class="card" aria-labelledby="app-intro">
+      <h2 id="app-intro" class="sr-only">To-Do App Interface</h2>
+
+      <!-- Add task form -->
+      <form id="task-form" class="add" autocomplete="off">
+        <input id="task-input" type="text" placeholder="Add a new task (e.g. "Buy groceries")" aria-label="Task description" required />
+        <select id="priority" aria-label="Priority">
+          <option value="low">Low priority</option>
+          <option value="medium" selected>Medium priority</option>
+          <option value="high">High priority</option>
+        </select>
+        <input id="due-date" type="date" aria-label="Due date" />
+        <button id="add-btn" type="submit">Add</button>
+      </form>
+
+      <div class="controls">
+        <div class="filters" role="tablist" aria-label="Filters">
+          <button class="ghost" data-filter="all">All</button>
+          <button class="ghost" data-filter="active">Active</button>
+          <button class="ghost" data-filter="completed">Completed</button>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+          <div class="muted" id="stats">0 tasks</div>
+          <button class="ghost" id="clear-completed">Clear completed</button>
+          <button class="ghost" id="export">Export JSON</button>
+        </div>
+      </div>
+
+      <div id="tasks" class="tasks" aria-live="polite" aria-atomic="true">
+        <!-- tasks render here -->
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted);font-size:0.9rem">Tip: double‑click a task to edit it. Use the export button to save a backup.</div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
